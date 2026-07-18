@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial ✨</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* El fondo con flores reales y un tono romántico oscuro */
+            background-image: linear-gradient(135deg, rgba(30, 27, 75, 0.85), rgba(49, 16, 66, 0.85)), 
+                              url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .contenedor {
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #f43f5e;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .menu-botones {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-opcion {
+            background: linear-gradient(135deg, #ff477e, #ff758f);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.3);
+        }
+
+        .btn-opcion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 71, 126, 0.5);
+            background: linear-gradient(135deg, #ff758f, #ff477e);
+        }
+
+        /* Animación de pulso para el botón del mensaje de amor */
+        .btn-conclusion {
+            background: linear-gradient(135deg, #f43f5e, #ff758f);
+            animation: pulso 1.5s infinite;
+        }
+
+        @keyframes pulso {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); box-shadow: 0 0 15px rgba(244, 63, 94, 0.6); }
+            100% { transform: scale(1); }
+        }
+
+        .texto-largo {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            text-align: left;
+            margin: 20px 0;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #f43f5e;
+        }
+
+        .btn-volver {
+            background: transparent;
+            color: #94a3b8;
+            border: 2px solid #334155;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-volver:hover {
+            color: white;
+            border-color: #f43f5e;
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        .contenedor-canvas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            background: #0a0a12;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA PRINCIPAL CON UN SOLO BOTÓN -->
+    <div class="contenedor" id="pantalla-menu">
+        <h1> Hola Valeeeeeee</h1>
+        <p class="subtitulo">bueno hice este pequeño detalle para ti, como me gusta esta usar visual, decidi hacerte algo que por lo menos mezcle dos cosas que me gusta mucho, se que fui un re gil con vos, pero de verdad te amo, perdon por todo lo que hice, de seguro no me quieres hablar o ni se si vas a ver esta pagina jaja, pero vale de verdad te quiero,te amo y te tengo mucho cariño, no se que me paso este ultimo mes, simplemente me habia enamorado de un dia para otro, en el boton de abajo, te doy este pequeño detalle espero que te guste &lt;3</p>
+
+        <div class="menu-botones">
+            <button class="btn-opcion" onclick="mostrarRegalo()">mi regalito para ti</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA DEL REGALO -->
+    <div class="contenedor oculto" id="pantalla-regalo">
+        <h1> te amo mucho, perdon si no te puedo dar unas reales, me quede re pobre despues de los 18 de yuti, pero prometo dartelas, porfa vuelveme a escribir, te amo</h1>
+        
+        <div class="contenedor-canvas">
+            <canvas id="c" width="420" height="500"></canvas>
+        </div>
+
+        <!-- UN SÓLO BOTÓN INTERACTIVO -->
+        <div class="menu-botones" style="margin-bottom: 20px;">
+            <button class="btn-opcion btn-conclusion" id="btn-mensaje" onclick="verMensaje()"> Una cosita mas jaja...</button>
+        </div>
+
+        <!-- CUADRO DONDE APARECE TU CONCLUSIÓN/TEXTO -->
+        <div class="texto-largo oculto" id="caja-texto"></div>
+
+        <button class="btn-volver" onclick="volverAlMenu()">⬅️ Volver</button>
+    </div>
+
+    <script>
+        let frame = 0;
+        let t = 0;
+
+        function mostrarRegalo() {
+            document.getElementById('pantalla-menu').classList.add('oculto');
+            document.getElementById('pantalla-regalo').classList.remove('oculto');
+            frame = 0; 
+            // Ocultar la caja de texto al entrar por si acaso
+            document.getElementById('caja-texto').classList.add('oculto');
+        }
+
+        function volverAlMenu() {
+            document.getElementById('pantalla-regalo').classList.add('oculto');
+            document.getElementById('pantalla-menu').classList.remove('oculto');
+        }
+
+        // MUESTRA LA CONCLUSIÓN DIRECTAMENTE
+        function verMensaje() {
+            const caja = document.getElementById('caja-texto');
+            caja.classList.remove('oculto');
+            
+            // Acá podés escribir lo que sientas y cambiar todo este texto a tu gusto:
+            caja.innerHTML = "<strong>lo saben.</strong> valee, sando lo sabe, dijo que nos habia visto pero de pura suerte, pero que igual no pasaba nada, jajja el hdp ya lo sabia, igual yo ta sabia, porque ya venia haciendo chiste de esto hace tiempo lo llegue a sospechar ajaja, asi que ya no importa, por mi no me importa si los otros se enteran, ya depende de ti si me das esa oportunidad, y lo anunciamos el mismo dia que me digas que si, te amo y mucho";
+            
+            caja.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // CÓDIGO CANVAS ANIMADO (RAMO DE ROSAS)
+        // ==========================================
+        const cv=document.getElementById('c');
+        const ctx=cv.getContext('2d');
+
+        function grad(x1,y1,x2,y2,stops){const g=ctx.createLinearGradient(x1,y1,x2,y2);stops.forEach(([p,c])=>g.addColorStop(p,c));return g;}
+
+        function drawStem(x,y,h,sway){
+            ctx.save();ctx.lineWidth=7;
+            ctx.strokeStyle=grad(x,y,x,y+h,[[0,'#4a7c3f'],[0.5,'#2d5a27'],[1,'#1e3d1a']]);
+            ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);
+            ctx.bezierCurveTo(x+sway*0.3,y+h*0.3,x+sway*0.6,y+h*0.6,x+sway,y+h);ctx.stroke();
+            ctx.lineWidth=3;ctx.strokeStyle='rgba(120,200,80,0.15)';ctx.beginPath();ctx.moveTo(x+2,y);
+            ctx.bezierCurveTo(x+sway*0.3+2,y+h*0.3,x+sway*0.6+2,y+h*0.6,x+sway+2,y+h);ctx.stroke();ctx.restore();
+        }
+
+        function drawLeaf(x,y,rot,scale,flip){
+            ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(flip||1,1);
+            const g=ctx.createLinearGradient(-30*scale,0,30*scale,-20*scale);
+            g.addColorStop(0,'#2d6e22');g.addColorStop(0.4,'#3d8c2e');g.addColorStop(1,'#1e4d17');
+            ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(20*scale,-18*scale,40*scale,-22*scale,50*scale,-8*scale);
+            ctx.bezierCurveTo(40*scale,4*scale,20*scale,6*scale,0,0);ctx.fillStyle=g;ctx.fill();
+            ctx.strokeStyle='rgba(20,60,10,0.35)';ctx.lineWidth=0.8;ctx.stroke();
+            ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(35*scale,-10*scale);ctx.strokeStyle='rgba(100,180,60,0.3)';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+        }
+
+        function drawPetal(cx,cy,r,rot,tint,alpha){
+            ctx.save();ctx.globalAlpha=alpha||1;ctx.translate(cx,cy);ctx.rotate(rot);
+            const g=ctx.createRadialGradient(0,-r*0.3,r*0.05,0,-r*0.1,r);
+            g.addColorStop(0,tint[0]);g.addColorStop(0.5,tint[1]);g.addColorStop(1,tint[2]);
+            ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(r*0.6,-r*0.4,r*0.7,-r*1.1,0,-r*1.2);
+            ctx.bezierCurveTo(-r*0.7,-r*1.1,-r*0.6,-r*0.4,0,0);ctx.fillStyle=g;ctx.fill();
+            ctx.strokeStyle='rgba(100,0,10,0.1)';ctx.lineWidth=0.5;ctx.stroke();ctx.restore();
+        }
+
+        function drawRose(cx,cy,size,hue,bob){
+            cy+=bob||0;
+            const outer=[['#d4001a','#b0001a','#7a0010'],['#e8001f','#c00018','#860012'],['#ff1a33','#d4002a','#8f0018']];
+            const inner=[['#ff2040','#e00020','#99000f'],['#ff3352','#d8001a','#a00015']];
+            const tO=outer[hue%3],tI=inner[hue%2];
+            for(let i=0;i<7;i++){const a=(i/7)*Math.PI*2;drawPetal(cx+Math.cos(a)*size*0.55,cy+Math.sin(a)*size*0.45,size*0.7,a+Math.PI/2,tO,0.92);}
+            for(let i=0;i<5;i++){const a=(i/5)*Math.PI*2+0.3;drawPetal(cx+Math.cos(a)*size*0.3,cy+Math.sin(a)*size*0.28,size*0.58,a+Math.PI/2,tI,0.96);}
+            ctx.save();ctx.translate(cx,cy);
+            for(let i=0;i<3;i++){
+                const a=(i/3)*Math.PI*2+0.6,pr=size*0.13;
+                const gc=ctx.createRadialGradient(Math.cos(a)*size*0.12,Math.sin(a)*size*0.1,0,Math.cos(a)*size*0.12,Math.sin(a)*size*0.1,pr);
+                gc.addColorStop(0,'#ff6070');gc.addColorStop(1,'#cc0015');ctx.beginPath();ctx.arc(Math.cos(a)*size*0.12,Math.sin(a)*size*0.1,pr,0,Math.PI*2);ctx.fillStyle=gc;ctx.fill();
+            }
+            const gc2=ctx.createRadialGradient(0,0,0,0,0,size*0.15);gc2.addColorStop(0,'#ff4060');gc2.addColorStop(1,'#880010');
+            ctx.beginPath();ctx.arc(0,0,size*0.15,0,Math.PI*2);ctx.fillStyle=gc2;ctx.fill();ctx.restore();
+            for(let i=0;i<4;i++){
+                const a=(i/4)*Math.PI*2;ctx.save();ctx.translate(cx+Math.cos(a)*size*0.5,cy+Math.sin(a)*size*0.4+size*0.1);ctx.rotate(a);
+                ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(4,-8,8,-14,0,-18);ctx.bezierCurveTo(-8,-14,-4,-8,0,0);ctx.fillStyle='#2d6e22';ctx.fill();ctx.restore();
+            }
+        }
+
+        function drawWrap(cx,cy,w,h){
+            ctx.save();const gw=ctx.createLinearGradient(cx-w/2,cy,cx+w/2,cy+h);
+            gw.addColorStop(0,'#d4aa70');gw.addColorStop(0.3,'#c49a5a');gw.addColorStop(0.7,'#b08040');gw.addColorStop(1,'#8a6030');
+            ctx.beginPath();ctx.moveTo(cx-w/2,cy);ctx.lineTo(cx-w/2+12,cy+h);ctx.lineTo(cx+w/2-12,cy+h);ctx.lineTo(cx+w/2,cy);ctx.closePath();ctx.fillStyle=gw;ctx.fill();
+            for(let i=0;i<5;i++){const fx=cx-w/2+i*(w/5)+8;ctx.beginPath();ctx.moveTo(fx,cy);ctx.lineTo(fx-5,cy+h);ctx.strokeStyle='rgba(80,50,20,0.08)';ctx.stroke();}
+            const ry=cy+h*0.36;const gr=ctx.createLinearGradient(cx-w/2,ry,cx+w/2,ry);
+            gr.addColorStop(0,'#8b0000');gr.addColorStop(0.3,'#cc0010');gr.addColorStop(0.5,'#ff1a30');gr.addColorStop(0.7,'#cc0010');gr.addColorStop(1,'#8b0000');
+            ctx.fillStyle=gr;ctx.fillRect(cx-w/2+6,ry-6,w-12,12);
+            ctx.save();ctx.translate(cx-10,ry);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-18,-22,-34,-18,-28,-4);ctx.bezierCurveTo(-22,10,-8,6,0,0);ctx.fillStyle='#cc0010';ctx.fill();ctx.restore();
+            ctx.save();ctx.translate(cx+10,ry);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(18,-22,34,-18,28,-4);ctx.bezierCurveTo(22,10,8,6,0,0);ctx.fillStyle='#cc0010';ctx.fill();ctx.restore();
+            const gn=ctx.createRadialGradient(cx,ry,0,cx,ry,10);gn.addColorStop(0,'#ff3040');gn.addColorStop(1,'#8b0000');
+            ctx.beginPath();ctx.arc(cx,ry,9,0,Math.PI*2);ctx.fillStyle=gn;ctx.fill();ctx.restore();
+        }
+
+        function drawSingleHand(isRight){
+            const flip=isRight?-1:1;ctx.save();ctx.scale(flip,1);
+            const palmG=ctx.createLinearGradient(-22,0,22,60);
+            palmG.addColorStop(0,'#e8aa6a');palmG.addColorStop(0.5,'#d4955a');palmG.addColorStop(1,'#b87840');
+            ctx.beginPath();ctx.moveTo(-22,10);ctx.bezierCurveTo(-24,-5,-18,-15,0,-16);ctx.bezierCurveTo(18,-15,24,-5,22,10);ctx.bezierCurveTo(22,55,-22,55,-22,10);ctx.fillStyle=palmG;ctx.fill();
+            const fingers=[{ox:-14,oy:-16,w:9,h:32,r:4},{ox:-5,oy:-22,w:9,h:36,r:4},{ox:4,oy:-20,w:9,h:34,r:4},{ox:13,oy:-14,w:9,h:28,r:4}];
+            for(const f of fingers){
+                const fg=ctx.createLinearGradient(f.ox,f.oy,f.ox+f.w,f.oy+f.h);fg.addColorStop(0,'#f0c080');fg.addColorStop(0.5,'#d89858');fg.addColorStop(1,'#c07840');
+                ctx.beginPath();ctx.roundRect(f.ox,f.oy,f.w,f.h,f.r);ctx.fillStyle=fg;ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawHands(cx,baseY){
+            ctx.save();ctx.translate(cx-44,baseY);drawSingleHand(false);ctx.restore();
+            ctx.save();ctx.translate(cx+44,baseY);drawSingleHand(true);ctx.restore();
+        }
+
+        function drawArms(cx,handY,floatY){
+            const armY=handY+55;ctx.save();
+            const lgA=ctx.createLinearGradient(cx-100,armY-20,cx-44,armY+20);lgA.addColorStop(0,'#111120');lgA.addColorStop(0.5,'#1e1e38');lgA.addColorStop(1,'#111120');
+            ctx.beginPath();ctx.moveTo(cx-110,armY+60);ctx.bezierCurveTo(cx-105,armY+10,cx-80,armY-10,cx-50,handY+50+floatY);ctx.bezierCurveTo(cx-38,handY+44+floatY,cx-36,handY+52+floatY,cx-48,handY+58+floatY);ctx.bezierCurveTo(cx-78,armY+6,cx-102,armY+20,cx-118,armY+66);ctx.closePath();ctx.fillStyle=lgA;ctx.fill();ctx.restore();
+            ctx.save();const rgA=ctx.createLinearGradient(cx+100,armY-20,cx+44,armY+20);rgA.addColorStop(0,'#111120');rgA.addColorStop(0.5,'#1e1e38');rgA.addColorStop(1,'#111120');
+            ctx.beginPath();ctx.moveTo(cx+110,armY+60);ctx.bezierCurveTo(cx+105,armY+10,cx+80,armY-10,cx+50,handY+50+floatY);ctx.bezierCurveTo(cx+38,handY+44+floatY,cx+36,handY+52+floatY,cx+48,handY+58+floatY);ctx.bezierCurveTo(cx+78,armY+6,cx+102,armY+20,cx+118,armY+66);ctx.closePath();ctx.fillStyle=rgA;ctx.fill();ctx.restore();
+        }
+
+        let particles=[];
+        function spawnParticle(){
+            const types=['petal','heart','sparkle'];const type=types[Math.floor(Math.random()*3)];
+            particles.push({x:150+Math.random()*120,y:80+Math.random()*100,vx:(Math.random()-0.5)*1.2,vy:-(0.4+Math.random()*0.8),life:0,maxLife:90+Math.random()*60,size:3+Math.random()*7,type,rot:Math.random()*Math.PI*2,rotV:(Math.random()-0.5)*0.06});
+        }
+
+        function drawParticles(){
+            for(const p of particles){
+                const a=Math.max(0,1-(p.life/p.maxLife));ctx.save();ctx.globalAlpha=a*0.85;ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+                if(p.type==='petal'){const gp=ctx.createRadialGradient(0,0,0,0,0,p.size);gp.addColorStop(0,'#ff8090');gp.addColorStop(1,'#cc0020');ctx.beginPath();ctx.ellipse(0,0,p.size,p.size*1.6,0,0,Math.PI*2);ctx.fillStyle=gp;ctx.fill();}
+                else if(p.type==='heart'){ctx.fillStyle='#ff3050';ctx.beginPath();ctx.arc(-p.size*0.5,0,p.size*0.5,Math.PI,0);ctx.arc(p.size*0.5,0,p.size*0.5,Math.PI,0);ctx.lineTo(0,p.size*1.2);ctx.closePath();ctx.fill();}
+                else{ctx.fillStyle='#ffd700';for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillRect(-1,-p.size,2,p.size*2);ctx.restore();}}
+                ctx.restore();p.x+=p.vx;p.y+=p.vy;p.vy+=0.015;p.rot+=p.rotV;p.life++;
+            }
+            particles=particles.filter(p=>p.life<p.maxLife);
+        }
+
+        const ENTER_FRAMES=90;
+
+        function tick(){
+            frame++;t=frame;
+            ctx.clearRect(0,0,420,500);
+            ctx.fillStyle='rgba(10, 10, 18, 0.6)';ctx.fillRect(0,0,420,500);
+            
+            const progress=Math.min(frame/ENTER_FRAMES,1);
+            const ease=1-Math.pow(1-progress,3);
+            const entryOffsetY=(1-ease)*200;
+            const floatY=Math.sin(t*0.022)*7;
+            const floatX=Math.sin(t*0.015)*3;
+            const offerCycle=(t%280)/280;
+            const offerT=offerCycle<0.3?offerCycle/0.3:offerCycle<0.6?1:Math.max(0,1-(offerCycle-0.6)/0.4);
+            const offerLift=offerT*14;
+            const bx=210+floatX;
+            const totalOffsetY=entryOffsetY-offerLift;
+            
+            ctx.save();ctx.translate(0,totalOffsetY);
+            const handBaseY=360;
+            drawArms(bx,handBaseY,floatY);
+            drawStem(bx-22,230,80,-10);drawStem(bx,218,75,2);drawStem(bx+22,228,78,12);
+            drawLeaf(bx-30,295,-0.4,1.1);drawLeaf(bx+20,300,-0.9,0.9,-1);
+            drawWrap(bx,268,95,95);
+            const b1=Math.sin(t*0.028)*4,b2=Math.sin(t*0.028+1)*4,b3=Math.sin(t*0.028+2)*4,b4=Math.sin(t*0.032+0.5)*5,b5=Math.sin(t*0.032+1.5)*5;
+            drawRose(bx-46,185,28,0,b1);drawRose(bx,170,32,1,b2);drawRose(bx+46,183,28,2,b3);drawRose(bx-22,215,26,1,b4);drawRose(bx+22,213,26,0,b5);
+            drawHands(bx,handBaseY+floatY);
+            ctx.restore();
+            
+            if(frame>ENTER_FRAMES&&frame%12===0)spawnParticle();
+            if(progress>=1)drawParticles();
+            requestAnimationFrame(tick);
+        }
+        tick();
+    </script>
+</body>
+</html>
